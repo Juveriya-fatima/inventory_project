@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Item</title>
+    <style>
+        body{margin:0;font-family:'Segoe UI',sans-serif;background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;height:100vh;}
+        .box{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);padding:30px;border-radius:12px;text-align:center;width:350px;}
+        input{width:90%;padding:10px;margin:10px 0;border-radius:5px;border:none;}
+        button{width:95%;padding:10px;margin-top:10px;background:#22c55e;color:white;border:none;border-radius:5px;cursor:pointer;}
+        a{display:block;margin-top:15px;color:#38bdf8;text-decoration:none;}
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>➕ Add New Item</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Item Name" required>
+        <input type="number" name="qty" placeholder="Quantity" min="0" required>
+        <button type="submit">Add Item</button>
+    </form>
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>

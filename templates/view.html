@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Items</title>
+    <style>
+        body {
+            margin:0;
+            background:#0f172a;
+            color:white;
+            font-family:'Segoe UI',sans-serif;
+            text-align:center;
+        }
+
+        
+
+        /* Table */
+        table {
+            margin:auto;
+            margin-top:20px;
+            width:70%;
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(10px);
+            border-radius:10px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding:12px;
+            border-bottom:1px solid rgba(255,255,255,0.2);
+        }
+
+        th {
+            background:rgba(255,255,255,0.1);
+        }
+
+        .action-btn {
+            padding:5px 10px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            color:white;
+        }
+
+        .edit-btn { background:#22c55e; }
+        .delete-btn { background:#ef4444; }
+
+        a.back {
+            display:block;
+            margin-top:20px;
+            color:#38bdf8;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="margin-top:20px;">📦 Inventory Items</h2>
+
+<a href="/dashboard" class="back">⬅ Back to Dashboard</a>
+
+<input type="text" id="search" onkeyup="searchItem()" placeholder="Search items...">
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+            <td>
+                <a href="/edit/{{ item[0] }}"><button class="action-btn edit-btn">Edit</button></a>
+                <a href="/delete/{{ item[0] }}"><button class="action-btn delete-btn">Delete</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+function searchItem() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

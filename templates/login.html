@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#0f172a;
+    overflow:hidden;
+}
+canvas { position:absolute; }
+
+.box {
+    position:relative;
+    z-index:1;
+    width:320px;
+    margin:auto;
+    top:20%;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    color:white;
+}
+
+input {
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:none;
+}
+
+.password-box { position:relative; }
+
+.toggle {
+    position:absolute;
+    right:15px;
+    top:12px;
+    cursor:pointer;
+}
+
+button {
+    width:100%;
+    padding:10px;
+    background:#22c55e;
+    border:none;
+    color:white;
+    border-radius:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="box">
+<h2>Login</h2>
+
+<form method="POST">
+<input type="text" name="username" placeholder="Username" required>
+
+<div class="password-box">
+<input type="password" id="password" name="password" placeholder="Password" required>
+<span class="toggle" onclick="togglePassword()">👁</span>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p><a href="/signup" style="color:#38bdf8;">Sign Up</a></p>
+</div>
+
+<script>
+function togglePassword(){
+let p=document.getElementById("password");
+p.type=p.type==="password"?"text":"password";
+}
+</script>
+
+</body>
+</html>

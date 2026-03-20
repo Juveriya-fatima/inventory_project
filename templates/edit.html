@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Item</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f8;
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            margin: auto;
+            width: 300px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>✏ Edit Item</h2>
+
+<form method="POST">
+    <input type="text" name="name" value="{{ item[1] }}" required>
+    <input type="number" name="qty" value="{{ item[2] }}" required>
+
+    <button type="submit">Update</button>
+</form>
+
+</body>
+</html>
